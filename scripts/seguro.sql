@@ -1,0 +1,5 @@
+DROP TABLE IF EXISTS seguro;
+CREATE TABLE seguro (
+  id INTEGER PRIMARY KEY,
+  compania VARCHAR
+);

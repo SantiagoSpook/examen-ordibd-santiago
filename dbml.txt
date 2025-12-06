@@ -1,0 +1,57 @@
+
+Table paciente{
+  id integer [pk]
+  nombre varchar
+  edad integer
+  sexo varchar
+  infoContacto integer
+  seguro_id integer [ref: > seguro.id]
+}
+
+Table paciente_doctor{
+  doctor_id integer [ref: > doctor.id]
+  paciente_id integer [ref: > paciente.id]
+}
+
+Table paciente_laboratorio{
+paciente_id integer [ref: > paciente.id]
+laboratorio_id integer [ref: > laboratorio.id]
+}
+Table laboratorio{
+  id integer [pk]
+  nombre varchar
+  tratamiento varchar
+}
+
+Table doctor{
+  id integer [pk]
+  nombre varchar
+  especialidades varchar
+  sede sede_enum
+}
+
+Enum sede_enum{
+  Norte
+  Sur
+  Centro
+}
+
+Table paciente_medicina{
+  paciente_id integer [ref: > paciente.id]
+  medicina_id integer [ref: > medicina.id]
+}
+
+Table medicina{
+  id integer [pk]
+  nombre varchar
+  dosis varchar
+  frecuencia varchar
+  horario time
+}
+
+
+Table seguro{
+  id integer [pk]
+  compania varchar
+}
+
